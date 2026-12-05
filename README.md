@@ -85,9 +85,10 @@ npm install
 
 Create a ".env.local" file in the frontend root directory.
 
-NEXT_PUBLIC_API_URL=http://localhost:5000
+NEXT_PUBLIC_BACKEND_URL=http://localhost:5000
 
-For production, replace the local URL with your deployed backend API URL.
+For production, set this to the deployed backend HTTPS origin, without an
+`/api` path (for example, `https://your-backend.example.com`).
 
 5. Start the Development Server
 
@@ -131,8 +132,9 @@ Deploy using Vercel
 1. Push your frontend code to GitHub.
 2. Open https://vercel.com/.
 3. Import your frontend GitHub repository.
-4. Configure the environment variable "NEXT_PUBLIC_API_URL".
-5. Deploy the application.
+4. Configure the production environment variable `NEXT_PUBLIC_BACKEND_URL` with
+   the backend HTTPS origin, without an `/api` path.
+5. Redeploy after setting or changing the variable.
 
 After deployment, verify that the frontend communicates correctly with the production backend.
 
